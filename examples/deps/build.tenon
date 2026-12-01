@@ -1,0 +1,11 @@
+# A rule that discovers what it reads while it runs.
+#
+# Only data/main.txt is declared.  data/extra.txt is named inside main.txt, so
+# the engine cannot know about it until the command has run and written
+# out/report.d.  After that it is remembered, and editing extra.txt is enough
+# to make the report rebuild.
+
+target out/report.txt
+  run     {python} tools/derive.py {out} {in}
+  needs   data/main.txt
+  depfile out/report.d

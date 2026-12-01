@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenon"
+version = "1.0.0"
+description = "A build engine that never asks what time it is: a target is up to date only when its command, its environment and the bytes of every file it reads all hash to what the last build recorded."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "遥か" }]
+keywords = [
+    "build-system",
+    "incremental-build",
+    "content-addressed",
+    "dependency-graph",
+    "make",
+    "ninja",
+    "reproducible-builds",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Software Distribution",
+]
+
+[project.scripts]
+tenon = "tenon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/18971181532/tenon"
+
+[tool.setuptools]
+packages = ["tenon"]
+
+[tool.setuptools.package-data]
+tenon = ["py.typed"]

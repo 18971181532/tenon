@@ -1,0 +1,53 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} · py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Unit tests
+        run: python run_tests.py
+
+      - name: The demo behaves as advertised
+        run: python run_demos.py --color never
+
+      - name: The examples build, and stay built
+        shell: bash
+        run: |
+          tenon -C examples/site build --color never
+          tenon -C examples/site build --color never | tee /tmp/second.txt
+          grep -q "0 built" /tmp/second.txt
+          tenon -C examples/deps build --color never
+          tenon -C examples/deps verify --color never
+
+      - name: The installed command works
+        shell: bash
+        run: |
+          tenon version
+          tenon -C examples/site plan --color never
+          tenon -C examples/site graph --dot | head -3

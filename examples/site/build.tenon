@@ -1,0 +1,23 @@
+# A small site.  One rule per output, one command per rule.
+target build/a.html
+  run   {python} tools/md2html.py {out} {in}
+  needs content/a.md
+
+target build/b.html
+  run   {python} tools/md2html.py {out} {in}
+  needs content/b.md
+
+target build/c.html
+  run   {python} tools/md2html.py {out} {in}
+  needs content/c.md
+
+target build/index.html
+  run   {python} tools/page.py {out} {in}
+  needs templates/page.html build/a.html build/b.html build/c.html
+
+target build/style.css
+  run   {python} tools/concat.py {out} {in}
+  needs styles/base.css styles/extra.css
+
+phony all: build/index.html build/style.css
+default all
