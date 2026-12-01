@@ -62,6 +62,17 @@ class Impact(Base):
         graph = self.p.graph()
         self.assertEqual(render_impact(graph, "src/x.txt", [], self.p.engine(), self.ink), "nothing reads src/x.txt")
 
+    def test_a_downstream_target_says_may_rather_than_will(self):
+        # The page is dirty on its own account; what reads the page is not
+        # necessarily dirty, because the page may rebuild to the same bytes.
+        self.p.build()
+        self.p.write("out/a.txt", "scribble\n")
+        graph = self.p.graph()
+        found = impact(graph, "src/s.txt")
+        text = render_impact(graph, "src/s.txt", found, self.p.engine(), self.ink)
+        self.assertIn("will build", text)
+        self.assertIn("may build", text)
+
 
 class Forecast(Base):
     def test_a_fresh_project_says_everything_will_build(self):

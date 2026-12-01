@@ -457,12 +457,12 @@ startup.
 ## Tests
 
 ```bash
-python run_tests.py          # 155 tests
+python run_tests.py          # 156 tests
 python run_tests.py -v
 python run_demos.py          # the demo, checked against what it claims
 ```
 
-**155 tests in 9 files.** They are not smoke tests:
+**156 tests in 9 files.** They are not smoke tests:
 
 | file | tests | what it covers |
 | --- | --- | --- |
@@ -472,7 +472,7 @@ python run_demos.py          # the demo, checked against what it claims
 | `test_graph.py` | 16 | edges, order, cycles, missing inputs, directories in `needs` |
 | `test_digest.py` | 12 | hashing, and that `("ab","c")` and `("a","bc")` are not the same field list |
 | `test_journal.py` | 11 | snapshot versus log, replay, a journal from the future |
-| `test_plan.py` | 9 | the three-answer forecast, and impact depth |
+| `test_plan.py` | 10 | the three-answer forecast, and impact depth |
 | `test_verify.py` | 8 | modified, missing, orphan, never-built |
 | `test_demo.py` | 6 | that the demo's printed numbers are the numbers it actually got |
 
@@ -500,7 +500,7 @@ tenon/
 │   ├── ink.py           colour, applied at the edges only
 │   ├── demo.py          a project built from nothing, and five things done to it
 │   └── cli.py           nine verbs, three exit codes
-├── tests/               9 files, 1,353 lines, 155 tests
+├── tests/               9 files, 1,364 lines, 156 tests
 ├── examples/
 │   ├── site/            a five-target static site
 │   ├── deps/            a rule that discovers what it reads
@@ -512,7 +512,7 @@ tenon/
 └── pyproject.toml
 ```
 
-12 modules, 2,353 lines. No file is over 500 lines.
+12 modules, 2,364 lines. No file is over 500 lines.
 
 ---
 

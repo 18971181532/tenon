@@ -21,7 +21,7 @@ from .errors import TenonError, UsageError
 from .graph import Graph, build as build_graph
 from .ink import chooser
 from .journal import Journal
-from .plan import impact, render_impact, render_plan
+from .plan import impact, render_impact, render_plan, verdicts
 from .verify import render as render_verify
 from .verify import verify as verify_journal
 
@@ -242,7 +242,7 @@ def _why(args, ink) -> int:
         )
 
     found = impact(graph, path)
-    verdicts = {item.target: engine.status(item.target) for item in found}
+    states = verdicts(engine, [item.target for item in found])
 
     if args.json:
         payload = {
@@ -251,9 +251,9 @@ def _why(args, ink) -> int:
                 {
                     "target": item.target,
                     "depth": item.depth,
-                    "clean": verdicts[item.target].clean,
+                    "clean": states[item.target].clean,
                     "reason": (
-                        None if verdicts[item.target].clean else str(verdicts[item.target].reason)
+                        None if states[item.target].clean else str(states[item.target].reason)
                     ),
                 }
                 for item in found

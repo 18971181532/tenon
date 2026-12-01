@@ -101,11 +101,22 @@ def _kind(status: Status) -> str:
     return "dirty"
 
 
+def verdicts(engine: Engine, targets: list[str]) -> dict[str, Status]:
+    """The forecast for these targets, keyed by name.
+
+    Going through the forecast rather than asking each target on its own is
+    what lets a downstream target answer "may build" instead of claiming it
+    knows it will.
+    """
+    return {state.target: state for state in engine.forecast(tuple(targets))}
+
+
 def render_impact(graph: Graph, path: str, impacts: list[Impact], engine: Engine, ink) -> str:
     """The chain from a file outwards, with each target's verdict."""
     if not impacts:
         return f"nothing reads {path}"
 
+    states = verdicts(engine, [item.target for item in impacts])
     width = max(len(item.target) for item in impacts)
     lines: list[str] = []
 
@@ -120,10 +131,10 @@ def render_impact(graph: Graph, path: str, impacts: list[Impact], engine: Engine
     lines.append("")
 
     for item in impacts:
-        status = engine.status(item.target)
+        status = states[item.target]
         indent = "  " * item.depth
-        verdict = "up to date" if status.clean else "will build"
-        tint = ink.dim if status.clean else ink.yellow
+        verdict = {"clean": "up to date", "dirty": "will build", "maybe": "may build"}[_kind(status)]
+        tint = ink.dim if status.clean else (ink.cyan if _kind(status) == "maybe" else ink.yellow)
         why = "" if status.clean else ink.dim(f"  {status.reason}")
         lines.append(f"{indent}{item.target.ljust(width)}  {tint(verdict)}{why}")
 
