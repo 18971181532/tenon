@@ -405,7 +405,8 @@ def _compact(args, ink) -> int:
     _, _, journal, _ = _context(args)
     before = len(journal)
     journal.save()
-    print(f"  journal compacted: {before} targets, one line each")
+    noun = "target" if before == 1 else "targets"
+    print(f"  journal compacted: {before} {noun}, one line each")
     return EXIT_OK
 
 

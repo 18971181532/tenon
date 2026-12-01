@@ -72,6 +72,10 @@ def verify(graph: Graph, journal: Journal, names: tuple[str, ...]) -> list[Findi
     return findings
 
 
+def _targets(number: int) -> str:
+    return f"{number} target" if number == 1 else f"{number} targets"
+
+
 def render(findings: list[Finding], checked: int, ink) -> str:
     """A report that leads with the alarming things and ends with a count."""
     alarming = [f for f in findings if f.alarming]
@@ -79,7 +83,7 @@ def render(findings: list[Finding], checked: int, ink) -> str:
 
     lines: list[str] = []
     if not findings:
-        return ink.green(f"  the journal agrees with the disk: {checked} targets checked")
+        return ink.green(f"  the journal agrees with the disk: {_targets(checked)} checked")
 
     for finding in alarming:
         lines.append(f"  {ink.red(finding.code.ljust(8))}  {finding.path}")
@@ -96,5 +100,5 @@ def render(findings: list[Finding], checked: int, ink) -> str:
         )
         lines.append(ink.dim("  a build would fix these; nothing here is a reason to panic"))
     else:
-        lines.append(f"  {checked} targets checked, nothing to correct")
+        lines.append(f"  {_targets(checked)} checked, nothing to correct")
     return "\n".join(lines)

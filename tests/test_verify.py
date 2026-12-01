@@ -67,6 +67,12 @@ class Report(Base):
         self.p.build()
         text = render(self.check(), 1, Ink(False))
         self.assertIn("the journal agrees with the disk", text)
+        self.assertIn("1 target checked", text)
+
+    def test_the_count_is_plural_when_it_should_be(self):
+        self.p.build()
+        text = render(self.check(), 4, Ink(False))
+        self.assertIn("4 targets checked", text)
 
     def test_alarming_findings_come_first(self):
         self.p.build()
