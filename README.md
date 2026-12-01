@@ -13,7 +13,10 @@ genuinely stale file look current.
 its command, its environment, and the contents of every file it reads — and a
 target is up to date only when that fingerprint and the files it left behind
 both match what the last build wrote down. When `tenon` can prove a target is
-current it skips it; when it cannot, it rebuilds. There is no third answer.
+current it skips it; when it cannot, it rebuilds.
+
+The build gets two answers. `plan` gets three, because a forecast is allowed to
+say *I don't know yet* — see [the three-answer forecast](#the-forecast-has-three-answers-not-two).
 
 ```
 $ tenon -C examples/site build
@@ -303,7 +306,7 @@ target that needed it is reported as *blocked* rather than as a second failure.
 A rule is a head line plus the fields that belong to it, two spaces in.
 
 ```
-# A small site.  One rule per output, one command per rule.
+# Two rules out of five, abridged.  One rule per output, one command per rule.
 target build/a.html
   run   {python} tools/md2html.py {out} {in}
   needs content/a.md
@@ -509,7 +512,7 @@ tenon/
 └── pyproject.toml
 ```
 
-12 modules, 2,354 lines. No file is over 500 lines.
+12 modules, 2,353 lines. No file is over 500 lines.
 
 ---
 
